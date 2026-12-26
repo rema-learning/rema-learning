@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071a32">
+<title>AI Content Creator Blueprint | Rema Integrated Services</title>
+<style>
+:root{--navy:#071a32;--navy2:#0d2747;--panel:#102d4c;--teal:#19d5d5;--cyan:#45e4ef;--gold:#f3bf45;--white:#f5f8fc;--muted:#afc1d3;--line:#244867;--green:#55d69a}
+*{box-sizing:border-box}body{margin:0;background:#061426;color:var(--white);font:16px/1.6 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Arial,sans-serif}
+a{color:var(--cyan)}button,select,input,textarea{font:inherit}button{cursor:pointer}
+.top{background:linear-gradient(120deg,#06172c,#0d3151);border-bottom:1px solid var(--line);padding:12px 22px;display:flex;align-items:center;justify-content:space-between;gap:12px;position:sticky;top:0;z-index:5}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800}.mark{width:42px;height:42px;border-radius:12px;background:linear-gradient(140deg,var(--gold),#fff0a8);color:#071a32;display:grid;place-items:center;font-size:24px;font-weight:900}.brand small{display:block;color:var(--gold);font-size:11px;letter-spacing:1.3px}
+.wrap{max-width:1280px;margin:auto;display:grid;grid-template-columns:290px 1fr;min-height:calc(100vh - 66px)}
+aside{background:#091d34;border-right:1px solid var(--line);padding:20px 14px}.progressbox{background:var(--navy2);border:1px solid var(--line);padding:14px;border-radius:15px;margin-bottom:18px}.bar{height:8px;background:#25425e;border-radius:20px;overflow:hidden;margin:9px 0}.bar span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--gold))}
+.navbtn{width:100%;text-align:left;background:transparent;border:1px solid transparent;color:var(--muted);padding:11px;border-radius:10px;margin:3px 0}.navbtn:hover,.navbtn.active{background:#123453;border-color:#1c6680;color:#fff}.navbtn b{color:var(--gold);margin-right:8px}
+main{padding:30px;max-width:980px;width:100%}.hero{background:linear-gradient(120deg,#0b2846,#073e53 75%,#102747);border:1px solid #216079;border-radius:22px;padding:30px;overflow:hidden;position:relative}.eyebrow{color:var(--gold);font-weight:800;letter-spacing:1.8px;font-size:12px}.hero h1{font-size:clamp(30px,5vw,52px);line-height:1.05;margin:10px 0}.hero p{max-width:650px;color:#d1e0ed}.pill{display:inline-block;border:1px solid #278b9b;background:#0a3c50;color:#aaf8f5;border-radius:30px;padding:5px 10px;font-size:12px;margin:3px}
+.heroimg{width:100%;border-radius:14px;margin-top:18px;border:1px solid #32617b}
+h2{font-size:28px;line-height:1.2;margin:6px 0 14px}h3{color:#fff;margin:22px 0 8px}p{color:#d0dce8}.muted{color:var(--muted)}.gold{color:var(--gold)}.teal{color:var(--cyan)}
+.card{background:linear-gradient(145deg,#102c49,#0b213a);border:1px solid var(--line);border-radius:16px;padding:18px;margin:14px 0}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.step{border-left:3px solid var(--teal);padding:8px 14px;background:#0b2038;border-radius:0 12px 12px 0;margin:10px 0}.num{color:var(--gold);font-weight:900}.callout{border:1px solid #8a6b25;background:#302913;padding:14px;border-radius:12px;color:#ffe6a0}.good{border:1px solid #287d63;background:#0d332f;padding:14px;border-radius:12px}
+pre,.prompt{white-space:pre-wrap;background:#041326;border:1px solid #28506b;color:#d9f8f5;padding:15px;border-radius:12px;font:14px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace}
+.btn{border:0;border-radius:10px;padding:10px 15px;background:linear-gradient(110deg,var(--gold),#ffe39a);color:#071a32;font-weight:800}.btn2{border:1px solid #2c7990;background:#103a56;color:#e6fbff;border-radius:10px;padding:9px 13px;font-weight:700}.btnrow{display:flex;gap:9px;flex-wrap:wrap;margin:12px 0}
+label{display:block;color:#d8e7f2;font-weight:700;margin:10px 0 5px}input,select,textarea{width:100%;padding:11px;border:1px solid #315675;background:#071a2d;color:#fff;border-radius:9px}textarea{min-height:95px;resize:vertical}
+.lesson{display:none}.lesson.active{display:block}.lessonhead{border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:18px}.tag{font-size:12px;color:var(--teal);font-weight:800;text-transform:uppercase;letter-spacing:1px}
+.quizopt{display:block;width:100%;text-align:left;background:#0a2038;color:#fff;border:1px solid #31506a;border-radius:10px;padding:12px;margin:8px 0}.quizopt.correct{border-color:var(--green);background:#10382f}.quizopt.wrong{border-color:#e77b7b;background:#401f2a}
+.feedback{padding:10px;border-radius:9px;margin-top:10px;display:none}.small{font-size:13px}.footer{border-top:1px solid var(--line);margin-top:30px;padding:18px 0;color:var(--muted);font-size:13px}
+.check{display:flex;gap:10px;align-items:flex-start;margin:8px 0}.check input{width:auto;margin-top:5px}
+@media(max-width:850px){.wrap{grid-template-columns:1fr}aside{position:static;border-right:0;border-bottom:1px solid var(--line);padding:12px;display:flex;overflow:auto;gap:7px}.progressbox{min-width:170px;margin:0}.navbtn{min-width:155px}.top{position:static}main{padding:17px}.grid{grid-template-columns:1fr}.hero{padding:20px}}
+
+.tablewrap{overflow-x:auto}.lesson-table{width:100%;border-collapse:collapse;min-width:560px}.lesson-table th,.lesson-table td{border-bottom:1px solid #294b67;padding:10px;text-align:left;vertical-align:top}.lesson-table th{color:#f3bf45;background:#0b2038}.mockui{background:#06172b;border:1px solid #27718a;border-radius:14px;padding:14px}.mocktop{display:flex;gap:8px;align-items:center;border-bottom:1px solid #23445f;padding-bottom:9px;margin-bottom:12px}.dot{width:8px;height:8px;border-radius:50%;background:#f3bf45}.mockgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.mockfield{background:#0e2c48;border:1px solid #2d5974;border-radius:8px;padding:10px;font-size:13px}.mockfield strong{display:block;color:#4ee5e8;font-size:11px;text-transform:uppercase;margin-bottom:4px}.mockpreview{background:linear-gradient(140deg,#0b3451,#172a4a);border:1px solid #276d86;border-radius:10px;min-height:130px;display:grid;place-items:center;text-align:center;padding:15px;color:#c6f9f4}.shot{background:#0a2038;border:1px solid #2a526d;border-radius:12px;overflow:hidden}.shot .shotnum{padding:8px 12px;color:#f3bf45;font-weight:800;font-size:12px}.shot .shotbody{padding:12px}.chip{display:inline-block;padding:4px 8px;border-radius:20px;background:#123e52;color:#9cf5ef;font-size:11px;margin:2px}.result{padding:12px;background:#0b302c;border:1px solid #26785e;border-radius:10px;margin-top:10px}
+</style>
+</head>
+<body>
+<header class="top"><div class="brand"><div class="mark">R</div><div>REMA INTEGRATED SERVICES<small>GET AUTOMATED ✌</small></div></div><div class="small muted">INTERACTIVE PRACTICAL COURSE</div></header>
+<div class="wrap">
+<aside>
+ <div class="progressbox"><b>YOUR LEARNING PROGRESS</b><div class="bar"><span id="progressbar"></span></div><div class="small"><span id="donecount">0</span> of 9 lessons completed</div></div>
+ <button class="navbtn active" data-go="home">✦ Course dashboard</button>
+ <button class="navbtn" data-go="l1"><b>01</b> Your creator setup</button>
+ <button class="navbtn" data-go="l2"><b>02</b> Prompt engineering</button>
+ <button class="navbtn" data-go="l3"><b>03</b> Generate images</button>
+ <button class="navbtn" data-go="l4"><b>04</b> Animate images</button>
+ <button class="navbtn" data-go="l5"><b>05</b> Text-to-video</button>
+ <button class="navbtn" data-go="l6"><b>06</b> Characters & storyboards</button>
+ <button class="navbtn" data-go="l7"><b>07</b> Voice, sound & editing</button>
+ <button class="navbtn" data-go="l8"><b>08</b> Publish for platforms</button>
+ <button class="navbtn" data-go="l9"><b>09</b> Real-world projects</button><button class="navbtn" data-go="l10"><b>10</b> Prompt repair lab</button><button class="navbtn" data-go="l11"><b>11</b> Product advert project</button><button class="navbtn" data-go="l12"><b>12</b> YouTube & short film</button><button class="navbtn" data-go="resources"><b>★</b> Resource library</button>
+</aside>
+<main>
+<section id="home" class="lesson active">
+ <div class="hero"><div class="eyebrow">REMA INTEGRATED SERVICES PRESENTS</div><h1>AI CONTENT<br><span class="gold">CREATOR BLUEPRINT</span></h1><h3 class="teal">From a blank prompt to videos people can watch.</h3><p>A practical, self-paced course for beginners who want to create AI-assisted videos, short films, product adverts and faceless YouTube content—without recording course lectures.</p><span class="pill">12 guided lessons</span><span class="pill">Copy-ready prompts</span><span class="pill">Interactive exercises</span><span class="pill">Real projects</span>
+ <img class="heroimg" src="assets/illustrated-workflow-mockups.png" alt="Generated instructional mockups showing image generation, image-to-video, storyboard and editing workflows"></div>
+ <div class="grid"><div class="card"><div class="tag">Your outcome</div><h3>Make, don't just read</h3><p>Build a product advert, a narrated YouTube explainer and a short cinematic sequence through guided tasks.</p></div><div class="card"><div class="tag">How to use</div><h3>Follow the lesson path</h3><p>Read each step, open the linked tool, copy the prompt, generate a result, inspect it and improve one variable at a time.</p></div></div>
+ <div class="callout"><b>Important:</b> Interface pictures in this course are generated instructional mockups, not screenshots of the live services. Buttons, labels and plan limits can change. Always follow the current interface and pricing shown by the provider.</div>
+ <h3>Before you begin</h3><ul><li>A computer or smartphone with a modern browser.</li><li>An internet connection.</li><li>An account on an image/video generation tool. Some features require paid credits.</li><li>A video editor such as CapCut. Check current regional availability and terms.</li></ul>
+ 
+<div class="card"><div class="tag">Visual walkthroughs</div><h3>Learn by seeing the workflow</h3>
+<img class="heroimg" src="assets/lesson-interface-walkthroughs.png" alt="Generated illustrative mockups of prompt engineering, image-to-video, storyboard and editing workflows">
+<p class="small muted">Generated teaching illustrations, not authentic captures of Runway, CapCut or another provider's live interface. Use them to understand the workflow, then follow the provider's current live interface.</p></div>
+<div class="card"><div class="tag">Production rule</div><h3>One generation = one clear shot</h3><p>Do not ask a video model to create an entire advert or film in one generation. Plan the story as individual shots, generate each shot, review it, then assemble the sequence in an editor. This makes problems easier to diagnose and gives you more control.</p></div>
+<div class="btnrow"><button class="btn" onclick="go('l1')">Start lesson 1 →</button></div>
+</section>
+
+<section id="l1" class="lesson">
+<div class="lessonhead"><div class="tag">Lesson 01 · Setup</div><h2>Set up a creator workflow</h2><p>Choose a small tool stack. Don't sign up for ten services before you have made one clip.</p></div>
+<h3>The beginner tool chain</h3><div class="grid"><div class="card"><b class="teal">1 · Plan</b><p>Use a notes app or document to write the idea, audience, hook and shot list.</p></div><div class="card"><b class="teal">2 · Generate visuals</b><p>Use an image generator for a still frame, character reference or product scene.</p></div><div class="card"><b class="teal">3 · Animate</b><p>Use an image-to-video or text-to-video model to create short clips.</p></div><div class="card"><b class="teal">4 · Edit</b><p>Assemble clips, voice, captions and music in a video editor.</p></div></div>
+<h3>Choose a first project</h3><p>Start with a 20–30 second product advert for a fictional skincare brand. One product, one location, three shots and one call to action is enough.</p>
+<div class="step"><span class="num">STEP 1</span> Create a project folder: <b>AI_Creator_Project / Images / Video_Clips / Audio / Exports</b>.</div><div class="step"><span class="num">STEP 2</span> Write one sentence describing the audience and desired action: “Busy young professionals who want a simple skincare routine; encourage them to explore the product.”</div><div class="step"><span class="num">STEP 3</span> Decide the destination before generating: vertical 9:16 for Reels/TikTok/Shorts; landscape 16:9 for a standard YouTube video.</div>
+<div class="callout">Cost control: test with the lowest-cost draft setting or free tier where available. Short clips and one-variable revisions reduce wasted credits. Never assume a service is free because a tutorial says so.</div>
+<div class="btnrow"><button class="btn2" onclick="mark('l1')">Mark lesson complete ✓</button><button class="btn" onclick="go('l2')">Next: prompt engineering →</button></div>
+</section>
+
+<section id="l2" class="lesson">
+<div class="lessonhead"><div class="tag">Lesson 02 · Prompt engineering</div><h2>Write prompts that direct the result</h2><p>A prompt is a production brief. It tells the model what must appear, what must happen and how the scene should feel.</p></div>
+<h3>Text-to-image prompt formula</h3><div class="card"><div class="gold">SUBJECT + ACTION/POSE + ENVIRONMENT + COMPOSITION + LIGHTING + STYLE + FORMAT</div><p>Example: “A premium amber skincare bottle standing on a wet black stone surface, tropical leaves softly out of focus behind it, close-up product photography, soft teal rim light and warm gold key light, elegant luxury beauty campaign, realistic glass reflections, vertical 9:16 composition.”</p></div>
+<h3>Interactive prompt builder</h3><p class="muted small">Change the fields. The assembled prompt updates below. Copy it into your image generator.</p>
+<div class="grid"><div><label>Subject</label><input id="subject" value="A premium amber skincare bottle"></div><div><label>Setting</label><input id="setting" value="on wet black stone with tropical leaves behind it"></div><div><label>Framing</label><select id="frame"><option>close-up product shot</option><option>wide establishing shot</option><option>medium shot at eye level</option><option>top-down flat lay</option></select></div><div><label>Lighting</label><select id="light"><option>soft teal rim light and warm gold key light</option><option>bright natural window light</option><option>dramatic low-key studio lighting</option><option>soft overcast daylight</option></select></div></div>
+<label>Visual style</label><input id="style" value="premium luxury beauty campaign, photorealistic, clean composition">
+<label>Aspect ratio</label><select id="ratio"><option>vertical 9:16 composition</option><option>landscape 16:9 composition</option><option>square 1:1 composition</option></select>
+<div class="prompt" id="builtprompt"></div><div class="btnrow"><button class="btn" onclick="copyText(document.getElementById('builtprompt').innerText)">Copy prompt</button><button class="btn2" onclick="resetPrompt()">Reset example</button></div>
+<h3>How to manipulate a prompt</h3><p>Do not rewrite everything when the result is wrong. Diagnose the visible problem and change only the relevant instruction.</p>
+<table style="width:100%;border-collapse:collapse"><tr><th align="left">Problem</th><th align="left">Change this instruction</th></tr><tr><td>Product too small</td><td>“Tight close-up; product fills 70% of frame.”</td></tr><tr><td>Background too busy</td><td>“Minimal uncluttered background; shallow depth of field.”</td></tr><tr><td>Wrong colour mood</td><td>Specify the key and accent colours explicitly.</td></tr><tr><td>Looks like illustration</td><td>“Photorealistic commercial photography, realistic material texture.”</td></tr><tr><td>Text is garbled</td><td>Generate without text; add exact typography in the editor.</td></tr></table>
+<div class="good"><b>Pro workflow — iterate in passes:</b> Pass 1: composition. Pass 2: lighting/style. Pass 3: details. Save the best version before trying a new direction.</div>
+<div class="btnrow"><button class="btn2" onclick="mark('l2')">Mark lesson complete ✓</button><button class="btn" onclick="go('l3')">Next: generate images →</button></div>
+</section>
+
+<section id="l3" class="lesson">
+<div class="lessonhead"><div class="tag">Lesson 03 · Text-to-image</div><h2>Create usable visual assets</h2><p>Generate a clean first frame before trying to animate it. Video models often preserve the composition, lighting and defects of the input image.</p></div>
+<h3>Practical walkthrough</h3>
+<div class="step"><span class="num">1.</span> Open <a href="https://www.adobe.com/products/firefly.html" target="_blank" rel="noopener">Adobe Firefly</a> or another image generator you can access. Review its current commercial-use terms before client work.</div>
+<div class="step"><span class="num">2.</span> Choose text-to-image. Select the aspect ratio that matches your final platform.</div>
+<div class="step"><span class="num">3.</span> Paste the prompt from Lesson 2. Generate a small batch if the tool supports variations.</div>
+<div class="step"><span class="num">4.</span> Compare results for composition, correct object count, believable materials, legible labels and empty space for text.</div>
+<div class="step"><span class="num">5.</span> Download the best image. If the tool creates distorted product labels, remove text from the prompt and add the brand name later in your editor.</div>
+<h3>Quality-control checklist</h3><div class="card"><label class="check"><input type="checkbox"> Main subject is clear at phone size</label><label class="check"><input type="checkbox"> No extra fingers, broken objects or strange reflections</label><label class="check"><input type="checkbox"> Composition leaves space for title/captions</label><label class="check"><input type="checkbox"> Aspect ratio matches the intended output</label><label class="check"><input type="checkbox"> I have permission to use any uploaded reference image</label></div>
+<div class="callout">If a generated image contains a logo, package label or exact product design that matters commercially, inspect it carefully. AI may invent lettering and details.</div>
+<div class="btnrow"><button class="btn2" onclick="mark('l3')">Mark lesson complete ✓</button><button class="btn" onclick="go('l4')">Next: animate the image →</button></div>
+</section>
+
+<section id="l4" class="lesson">
+<div class="lessonhead"><div class="tag">Lesson 04 · Image-to-video</div><h2>Animate a still image into a clip</h2><p>In image-to-video, the uploaded image already establishes what the scene looks like. Your motion prompt should mainly describe what moves and how the camera behaves.</p></div>
+<div class="card"><b class="gold">Motion prompt formula</b><p>CAMERA MOVEMENT + SUBJECT ACTION + ENVIRONMENTAL MOTION + SPEED/TIMING + SHOT CONTINUITY</p></div>
+<h3>Example: animate the skincare hero image</h3><pre id="motionprompt">A slow, smooth camera push-in toward the bottle. Tiny water droplets slide down the glass while tropical leaves move gently in a light breeze. The bottle remains still and centred. Continuous single shot, subtle movement, premium commercial style.</pre><div class="btnrow"><button class="btn" onclick="copyText(document.getElementById('motionprompt').innerText)">Copy motion prompt</button></div>
+<h3>Follow these steps</h3>
+<div class="step"><span class="num">1.</span> Open <a href="https://app.runwayml.com/" target="_blank" rel="noopener">Runway</a> and select an image-to-video workflow/model available to your account.</div>
+<div class="step"><span class="num">2.</span> Upload your chosen still image. Treat it as the first frame; use a sharp image without obvious defects.</div>
+<div class="step"><span class="num">3.</span> Enter a short motion prompt. Describe movement, not the entire still image again.</div>
+<div class="step"><span class="num">4.</span> Choose a short duration and draft quality if available. Generate one clip first.</div>
+<div class="step"><span class="num">5.</span> Review the first and last frames. Check whether the subject changes shape, camera movement is excessive or the shot cuts unexpectedly.</div>
+<div class="step"><span class="num">6.</span> Revise one variable. For a static product, explicitly say the product remains still while the camera or background moves.</div>
+<h3>Motion control lab</h3><label>Choose a camera move</label><select id="cammove"><option value="The camera slowly pushes in toward the subject.">Slow push-in</option><option value="The camera smoothly tracks backward as the subject approaches.">Tracking backward</option><option value="The camera pans slowly from left to right.">Pan left to right</option><option value="The camera remains locked off and perfectly still.">Locked-off camera</option><option value="The camera makes a gentle orbit around the subject.">Gentle orbit</option></select>
+<label>Choose subject action</label><select id="submove"><option value="The subject remains still and centred.">Subject remains still</option><option value="The subject turns slowly toward the camera.">Turns toward camera</option><option value="The subject walks forward naturally.">Walks forward</option><option value="The subject lifts the product and presents it to camera.">Presents product</option></select>
+<label>Choose atmosphere</label><select id="atmos"><option>Soft rain falls and reflections shimmer subtly.</option><option>Leaves sway gently in a light breeze.</option><option>Fine dust particles drift through a beam of light.</option><option>The environment remains calm with minimal movement.</option></select>
+<div class="prompt" id="motionlab"></div><div class="btnrow"><button class="btn" onclick="copyText(document.getElementById('motionlab').innerText)">Copy motion lab prompt</button></div>
+<div class="callout">Runway's official guidance: focus image-to-video prompts on subject action, environmental motion, camera motion, direction and speed. Start simple and add detail gradually. See <a href="https://help.runwayml.com/hc/en-us/articles/48324313115155-Image-to-Video-Prompting-Guide" target="_blank" rel="noopener">Runway's Image-to-Video Prompting Guide</a>.</div>
+<div class="btnrow"><button class="btn2" onclick="mark('l4')">Mark lesson complete ✓</button><button class="btn" onclick="go('l5')">Next: text-to-video →</button></div>
+</section>
+
+<section id="l5" class="lesson">
+<div class="lessonhead"><div class="tag">Lesson 05 · Text-to-video</div><h2>Generate a scene directly from text</h2><p>Text-to-video must describe both the visual scene and the motion because there may be no reference image to establish them.</p></div>
+<h3>Build one shot, not an entire film in one prompt</h3><p>Short clips are easier to direct and repair. Generate a separate clip for each shot, then edit the sequence together.</p>
+<div class="prompt">Wide establishing shot of a rainy Lagos street at blue hour, danfo buses and pedestrians moving naturally in the distance, wet road reflecting teal shop lights and warm amber headlights, camera slowly glides forward at street level, cinematic live-action realism, atmospheric depth, 16:9 landscape.</div>
+<div class="btnrow"><button class="btn" onclick="copyText('Wide establishing shot of a rainy Lagos street at blue hour, danfo buses and pedestrians moving naturally in the distance, wet road reflecting teal shop lights and warm amber headlights, camera slowly glides forward at street level, cinematic live-action realism, atmospheric depth, 16:9 landscape.')">Copy sample prompt</button></div>
+<h3>Scene prompt structure</h3><ol><li><b>Shot size:</b> wide, medium, close-up, detail.</li><li><b>Subject and environment:</b> who/what is visible and where.</li><li><b>Action:</b> what changes during this clip.</li><li><b>Camera:</b> locked, pan, tilt, tracking, push-in, orbit.</li><li><b>Look:</b> lighting, lens feel, realism or animation style.</li><li><b>Format:</b> vertical or landscape if supported.</li></ol>
+<h3>Prompt repair examples</h3><div class="grid"><div class="card"><b>Problem: too many events</b><p class="muted">Split into separate shots. One clip should usually show one main action.</p></div><div class="card"><b>Problem: chaotic camera</b><p class="muted">Use one camera movement and specify “slow, smooth, continuous”.</p></div><div class="card"><b>Problem: subject changes</b><p class="muted">Use a consistent reference image or reference workflow where supported.</p></div><div class="card"><b>Problem: unwanted cuts</b><p class="muted">Specify “continuous single shot” and simplify the action.</p></div></div>
+<div class="btnrow"><button class="btn2" onclick="mark('l5')">Mark lesson complete ✓</button><button class="btn" onclick="go('l6')">Next: characters & storyboards →</button></div>
+</section>
+
+<section id="l6" class="lesson">
+<div class="lessonhead"><div class="tag">Lesson 06 · Storyboarding</div><h2>Keep a character and story coherent</h2><p>Consistency is a workflow, not a magic phrase. Create a reference, reuse it where the tool supports references, and change one scene variable at a time.</p></div>
+<h3>Character reference sheet</h3><pre>Character ID: TUNDE_01
+Age appearance: adult man, late 20s
+Face: oval face, short neat beard, close-cropped hair
+Wardrobe: charcoal bomber jacket, black crew-neck shirt
+Distinctive details: small silver wristwatch
+Visual style: photorealistic cinematic drama
+Keep consistent: face shape, hair, beard, jacket, watch and body proportions
+Change per shot: location, pose, camera angle and lighting only</pre>
+<h3>Storyboard: “The Lagos Code” — 4-shot sequence</h3>
+<div class="grid"><div class="card"><div class="tag">Shot 1 · 4 seconds</div><h3>Establishing</h3><p>Rainy Lagos street at night. Tunde is small in frame, walking toward a pool of warm light.</p><p class="muted small">Purpose: establish place and mood.</p></div><div class="card"><div class="tag">Shot 2 · 5 seconds</div><h3>Medium tracking</h3><p>Tunde walks toward camera. Camera tracks backward smoothly; rain and traffic move behind him.</p><p class="muted small">Purpose: introduce protagonist.</p></div><div class="card"><div class="tag">Shot 3 · 3 seconds</div><h3>Close-up</h3><p>Tunde pauses and looks up as teal light reflects across his face.</p><p class="muted small">Purpose: reveal emotion.</p></div><div class="card"><div class="tag">Shot 4 · 2 seconds</div><h3>Detail</h3><p>His shoe steps into a shallow puddle; ripples spread through reflected neon.</p><p class="muted small">Purpose: transition into next scene.</p></div></div>
+<h3>Reference-image workflow</h3><ol><li>Generate a neutral character portrait in even lighting.</li><li>Save the approved image and a written character description.</li><li>Use the same image as a reference in tools that support reference images.</li><li>Generate each shot separately. Avoid changing wardrobe, age or hairstyle in the prompt.</li><li>Reject shots with identity drift; do not try to fix every inconsistency in editing.</li></ol>
+<p>For a tool-specific example, see <a href="https://help.runwayml.com/hc/en-us/articles/40042718905875-Creating-with-Gen-4-Image-References" target="_blank" rel="noopener">Runway's guide to image references</a>.</p>
+<div class="btnrow"><button class="btn2" onclick="mark('l6')">Mark lesson complete ✓</button><button class="btn" onclick="go('l7')">Next: voice and editing →</button></div>
+</section>
+
+<section id="l7" class="lesson">
+<div class="lessonhead"><div class="tag">Lesson 07 · Audio & editing</div><h2>Turn separate clips into a finished video</h2><p>Generated clips are raw ingredients. Editing gives them pace, meaning, sound and a clear call to action.</p></div>
+<h3>Practical edit in CapCut</h3><div class="step"><span class="num">1.</span> Open <a href="https://www.capcut.com/" target="_blank" rel="noopener">CapCut</a> and create a new project.</div><div class="step"><span class="num">2.</span> Import the generated clips, still images, voiceover and music.</div><div class="step"><span class="num">3.</span> Arrange clips in storyboard order. Trim pauses and remove weak generations.</div><div class="step"><span class="num">4.</span> Add voiceover. Record your own narration or use a permitted synthetic voice tool. Check pronunciation, names and usage terms.</div><div class="step"><span class="num">5.</span> Add captions. Generate auto-captions if available, then manually correct spelling, names and timing.</div><div class="step"><span class="num">6.</span> Add background music quietly under narration. Use music you have rights to use.</div><div class="step"><span class="num">7.</span> Export and watch the exported file from beginning to end before publishing.</div>
+<h3>Sample 25-second product advert script</h3><div class="prompt">[0–3s] HOOK: “Your skincare routine doesn't need to be complicated.”
+[3–9s] VISUAL: Clean product hero shot. VO: “Start with a simple routine built around consistency.”
+[9–17s] VISUAL: Close-up bottle and texture shot. VO: “Choose products that suit your skin and use them as directed.”
+[17–22s] VISUAL: Product on clean background. VO: “Make your routine easy to repeat.”
+[22–25s] CTA: “Explore the range. Learn more today.”</div>
+<div class="callout">Do not invent medical claims or promise that a cosmetic product treats a condition. Use only claims the seller can substantiate.</div>
+<h3>Editing checklist</h3><label class="check"><input type="checkbox"> First 2–3 seconds communicate the hook</label><label class="check"><input type="checkbox"> Every clip supports the message</label><label class="check"><input type="checkbox"> Voice is clear and louder than music</label><label class="check"><input type="checkbox"> Captions are corrected and readable</label><label class="check"><input type="checkbox"> No awkward gaps, black frames or accidental watermarks</label>
+<p>For a current editing walkthrough, use <a href="https://www.capcut.com/resource/how-to-use-capcut-on-pc" target="_blank" rel="noopener">CapCut's desktop editing guide</a>.</p>
+<div class="btnrow"><button class="btn2" onclick="mark('l7')">Mark lesson complete ✓</button><button class="btn" onclick="go('l8')">Next: export for platforms →</button></div>
+</section>
+
+<section id="l8" class="lesson">
+<div class="lessonhead"><div class="tag">Lesson 08 · Publishing</div><h2>Export the right version for each platform</h2><p>Keep a clean master project. Export platform-specific copies rather than stretching one file into every format without checking framing.</p></div>
+<table style="width:100%;border-collapse:collapse"><tr><th align="left">Destination</th><th align="left">Practical starting format</th><th align="left">Use</th></tr><tr><td>YouTube standard</td><td>16:9 landscape, 1920×1080</td><td>Explainers, documentaries, tutorials</td></tr><tr><td>YouTube Shorts</td><td>9:16 vertical</td><td>Short vertical videos</td></tr><tr><td>TikTok</td><td>9:16 vertical</td><td>Short-form mobile-first videos</td></tr><tr><td>Facebook Reels</td><td>9:16 vertical</td><td>Short-form mobile-first videos</td></tr></table>
+<p class="small muted">These are practical starting points, not a promise that every platform accepts only these settings. Check current upload limits and recommendations before publishing. YouTube's official <a href="https://support.google.com/youtube/answer/6375112" target="_blank" rel="noopener">aspect-ratio and resolution guide</a> explains how its player adapts different formats.</p>
+<h3>Export routine</h3><ol><li>Choose the correct aspect ratio before export.</li><li>Check that faces, product labels and captions remain inside safe areas.</li><li>Export MP4 where available, using a standard H.264 video profile if the editor offers it.</li><li>Watch the exported file on a phone, not only in the editing preview.</li><li>Write a platform-specific title, description and call to action.</li></ol>
+<div class="good"><b>Repurpose intelligently:</b> a 16:9 YouTube documentary can produce several vertical highlights, but reframe each highlight manually so the important subject stays visible.</div>
+<div class="btnrow"><button class="btn2" onclick="mark('l8')">Mark lesson complete ✓</button><button class="btn" onclick="go('l9')">Final projects →</button></div>
+</section>
+
+<section id="l9" class="lesson">
+<div class="lessonhead"><div class="tag">Lesson 09 · Portfolio projects</div><h2>Build work you can actually show</h2><p>Complete these projects and keep the source prompts, reference images, generated clips and exported files together in your portfolio.</p></div>
+<div class="card"><div class="tag">Project A · Business application</div><h3>30-second product advert</h3><p>Client scenario: a local perfume, skincare or fashion seller wants a short promotional video.</p><ul><li>Write a hook and 20–30 second script.</li><li>Generate three product visuals.</li><li>Animate at least two images.</li><li>Edit with voiceover, captions, music and CTA.</li><li>Export a vertical 9:16 version.</li></ul><b>Deliverable:</b> one finished advert and a one-page prompt sheet.</div>
+<div class="card"><div class="tag">Project B · YouTube application</div><h3>60–90 second faceless explainer</h3><p>Choose a factual topic you can verify from reliable sources. Create a short script, five to eight scenes, narration, captions and an end screen.</p><b>Deliverable:</b> one landscape video, source list and storyboard.</div>
+<div class="card"><div class="tag">Project C · Filmmaking application</div><h3>45–60 second short film</h3><p>Create one protagonist, a simple beginning–middle–end story, six to ten shots, consistent references, sound design and a final title card.</p><b>Deliverable:</b> finished short film plus character sheet and shot list.</div>
+<h3>Final submission checklist</h3><label class="check"><input type="checkbox"> I have saved the prompts used for each scene</label><label class="check"><input type="checkbox"> I have checked factual claims and obtained rights for assets</label><label class="check"><input type="checkbox"> I have checked character and product continuity</label><label class="check"><input type="checkbox"> I have corrected captions and balanced audio</label><label class="check"><input type="checkbox"> I have watched the final export all the way through</label><label class="check"><input type="checkbox"> I have created the correct platform version</label>
+<div class="good"><b>Completion standard:</b> A learner should be able to show at least one finished video—not simply say they completed the reading.</div>
+<div class="btnrow"><button class="btn2" onclick="mark('l9')">Mark course complete ✓</button><button class="btn" onclick="go('home')">Return to dashboard</button></div>
+</section>
+
+<div class="card" id="quizbox">
+<div class="tag">Knowledge check</div><h2>Quick practical quiz</h2><p>When animating an existing still image, which prompt is usually most useful?</p>
+<button class="quizopt" onclick="answer(this,false)">A. Repeat every visual detail already visible in the image.</button>
+<button class="quizopt" onclick="answer(this,true)">B. Describe the subject action, environmental motion and camera movement.</button>
+<button class="quizopt" onclick="answer(this,false)">C. Ask the model to make the image beautiful without specifying movement.</button>
+<div id="quizfeedback" class="feedback"></div>
+</div>
+
+<section id="l10" class="lesson">
+<div class="lessonhead"><div class="tag">Lesson 10 · Prompt repair lab</div><h2>Diagnose bad generations and improve them</h2><p>Professional prompting is not about writing the longest prompt. Identify what failed, change the right instruction and test again.</p></div>
+<h3>The five-step repair method</h3>
+<div class="step"><span class="num">1. OBSERVE.</span> Describe the visible failure: “the product is tiny”, “the camera spins”, “the face changes”, “the label is unreadable”.</div>
+<div class="step"><span class="num">2. CLASSIFY.</span> Is it a composition, identity, motion, lighting, text or editing problem?</div>
+<div class="step"><span class="num">3. ISOLATE.</span> Change only the instruction connected to that problem.</div>
+<div class="step"><span class="num">4. REGENERATE.</span> Keep the same source image and settings where possible.</div>
+<div class="step"><span class="num">5. COMPARE.</span> Save the better result and record what changed.</div>
+<h3>Interactive diagnosis practice</h3>
+<label>What went wrong?</label><select id="fault"><option value="scale">The product is too small.</option><option value="camera">Camera movement is chaotic.</option><option value="identity">The person looks different in every shot.</option><option value="text">The label contains nonsense letters.</option><option value="motion">The product bends and changes shape.</option><option value="busy">The background is too busy.</option></select>
+<button class="btn" onclick="diagnose()">Show the repair instruction</button><div id="diagnosis" class="result" style="display:none"></div>
+<h3>Before and after prompt examples</h3><div class="tablewrap"><table class="lesson-table"><tr><th>Weak instruction</th><th>More controllable instruction</th><th>Why it helps</th></tr>
+<tr><td>“Make it cinematic.”</td><td>“Medium close-up, eye-level camera, slow push-in, soft key light from camera left, shallow depth of field.”</td><td>Replaces a vague adjective with observable visual decisions.</td></tr>
+<tr><td>“Make the product move.”</td><td>“The bottle remains upright and centred while the camera makes a slow 20-degree orbit.”</td><td>Separates object behaviour from camera behaviour.</td></tr>
+<tr><td>“Keep the same man.”</td><td>Reuse the same approved character reference image; change only pose, location and shot size.</td><td>Uses a repeatable identity workflow.</td></tr>
+<tr><td>“Put the brand name on the bottle.”</td><td>Generate a clean label area, then add exact typography in the editor.</td><td>Image models may distort exact lettering.</td></tr></table></div>
+<h3>Camera movement reference</h3><div class="grid">
+<div class="card"><b class="teal">Push-in</b><p>Camera moves closer. Use for emphasis or product detail.</p></div>
+<div class="card"><b class="teal">Pull-back</b><p>Camera moves away. Use to reveal the wider environment.</p></div>
+<div class="card"><b class="teal">Pan</b><p>Camera rotates left or right to reveal horizontal space.</p></div>
+<div class="card"><b class="teal">Tilt</b><p>Camera points up or down to reveal height or follow action.</p></div>
+<div class="card"><b class="teal">Tracking</b><p>Camera travels alongside or in front of a moving subject.</p></div>
+<div class="card"><b class="teal">Locked-off</b><p>Camera stays fixed. Useful for stable product and dialogue shots.</p></div></div>
+<div class="callout">Practice: generate one still and make three versions—locked-off, slow push-in and gentle orbit. Compare which motion best serves the message.</div>
+<div class="btnrow"><button class="btn2" onclick="mark('l10')">Mark lesson complete ✓</button><button class="btn" onclick="go('l11')">Build a complete advert →</button></div>
+</section>
+
+<section id="l11" class="lesson">
+<div class="lessonhead"><div class="tag">Lesson 11 · Guided production A</div><h2>Produce a real 30-second product advert</h2><p>Client brief: a small Nigerian fragrance business needs a polished vertical advert for TikTok, Facebook Reels and Instagram Reels.</p></div>
+<div class="card"><div class="tag">Fictional practice client</div><h3>AURA SCENTS</h3><p>Product: amber glass perfume bottle. Audience: adults interested in fragrance and personal style. Objective: make viewers curious and invite them to explore the collection. Tone: elegant, confident and modern.</p><span class="chip">30 seconds</span><span class="chip">Vertical 9:16</span><span class="chip">5 shots</span><span class="chip">Voiceover + captions</span></div>
+<h3>Step 1 — Plan the advert</h3><div class="tablewrap"><table class="lesson-table"><tr><th>Time</th><th>Shot</th><th>Visual action</th><th>Audio/message</th></tr>
+<tr><td>0–3s</td><td>Hook</td><td>Extreme close-up; gold light travels across glass.</td><td>“A scent can say a lot before you do.”</td></tr>
+<tr><td>3–9s</td><td>Hero reveal</td><td>Bottle on dark stone; slow push-in.</td><td>“Meet a fragrance made for your signature moments.”</td></tr>
+<tr><td>9–16s</td><td>Detail</td><td>Close-up of cap and glass; gentle orbit.</td><td>“A considered finish. A confident presence.”</td></tr>
+<tr><td>16–24s</td><td>Lifestyle</td><td>Adult model preparing for an evening event; bottle on dresser.</td><td>“Make the moment yours.”</td></tr>
+<tr><td>24–30s</td><td>Call to action</td><td>Clean product end card with brand name and shop instruction.</td><td>“Explore the AURA SCENTS collection today.”</td></tr></table></div>
+<h3>Step 2 — Generate the hero product image</h3>
+<div class="mockui"><div class="mocktop"><span class="dot"></span><span class="dot"></span><span class="dot"></span><b>ILLUSTRATIVE IMAGE GENERATOR WORKSPACE</b></div><div class="mockgrid"><div class="mockfield"><strong>Prompt field</strong>Luxury amber perfume bottle on dark polished stone, premium commercial product photography...</div><div class="mockpreview">IMAGE PREVIEW<br><span class="gold">Product hero image</span><br>Vertical 9:16</div></div><p class="small muted">Instructional mock interface. Actual provider interface may differ.</p></div>
+<div class="prompt" id="adprompt">Premium commercial product photograph of a single amber glass perfume bottle with a simple unbranded label, standing upright on dark polished stone. Deep navy studio background, elegant warm gold rim light outlining the glass, subtle teal fill light, realistic glass reflections, refined luxury fragrance campaign, shallow depth of field, clean negative space above the bottle for a headline, bottle fills approximately 60 percent of the vertical frame, photorealistic, vertical 9:16 composition. No readable text or logos.</div><div class="btnrow"><button class="btn" onclick="copyText(document.getElementById('adprompt').innerText)">Copy hero image prompt</button></div>
+<h3>Step 3 — Generate supporting visuals</h3>
+<div class="card"><b>Detail shot prompt</b><pre id="detailprompt">Macro commercial close-up of the shoulder and cap of the same amber perfume bottle, warm gold highlights gliding across the glass, dark navy background, crisp material detail, shallow depth of field, luxury fragrance advertising, vertical composition. Use the approved hero image as a visual reference if supported.</pre><button class="btn2" onclick="copyText(document.getElementById('detailprompt').innerText)">Copy</button></div>
+<div class="card"><b>Lifestyle shot prompt</b><pre id="lifePrompt">An adult Nigerian man in a tailored charcoal jacket preparing to leave for an evening event in a refined modern apartment. The amber perfume bottle is visible on a dresser in the foreground. Warm practical lighting, tasteful navy and gold colour palette, realistic commercial lifestyle photography, vertical 9:16. Fictional model, not a real person's likeness.</pre><button class="btn2" onclick="copyText(document.getElementById('lifePrompt').innerText)">Copy</button></div>
+<div class="card"><b>End-card background prompt</b><pre id="endPrompt">Minimal luxury fragrance end-card background, single amber perfume bottle positioned in the lower right, deep navy seamless studio backdrop, subtle teal edge light and elegant gold glow, generous empty space on the left for brand name and call to action, clean premium product photography, vertical 9:16, no text.</pre><button class="btn2" onclick="copyText(document.getElementById('endPrompt').innerText)">Copy</button></div>
+<h3>Step 4 — Animate the still images</h3><div class="card"><b>Hero shot motion prompt</b><pre id="admotion">The camera makes a slow, smooth push-in toward the bottle. A narrow warm highlight travels gently across the glass. The bottle remains upright and completely stable. Continuous single shot, subtle premium commercial motion.</pre><button class="btn2" onclick="copyText(document.getElementById('admotion').innerText)">Copy</button></div>
+<div class="card"><b>Detail shot motion prompt</b><pre id="detailmotion">A gentle 15-degree camera orbit around the bottle. Reflections shift naturally across the glass. The bottle remains still, with no deformation. Slow controlled movement, continuous single shot.</pre><button class="btn2" onclick="copyText(document.getElementById('detailmotion').innerText)">Copy</button></div>
+<p>For each still: upload it to an image-to-video tool, paste the matching motion prompt, generate a short clip, review first and last frames, then save the best take.</p>
+<h3>Step 5 — Edit the advert in CapCut</h3><ol><li>Create a vertical project.</li><li>Import generated clips and arrange them in the shot order above.</li><li>Trim each shot to match the timing table. Use simple cuts; transitions only when useful.</li><li>Record or generate a voiceover. Read naturally and leave pauses.</li><li>Add captions and manually correct every line.</li><li>Add licensed or platform-cleared music quietly under the voice.</li><li>Create the end card with the real brand name and CTA in the editor.</li><li>Export, watch on a phone and correct cropped text or audio issues.</li></ol>
+<h3>Step 6 — Delivery checklist</h3><label class="check"><input type="checkbox"> Product image and claims approved.</label><label class="check"><input type="checkbox"> Generated shots show a consistent bottle.</label><label class="check"><input type="checkbox"> No invented ingredients, performance or health claims.</label><label class="check"><input type="checkbox"> Voiceover is clear and music is balanced.</label><label class="check"><input type="checkbox"> Brand name, CTA and contact details are accurate.</label><label class="check"><input type="checkbox"> Vertical export watched from beginning to end.</label>
+<div class="good"><b>Portfolio deliverable:</b> one 30-second vertical advert, source prompts, shot list and final MP4.</div>
+<div class="btnrow"><button class="btn2" onclick="mark('l11')">Mark project complete ✓</button><button class="btn" onclick="go('l12')">Build YouTube and film projects →</button></div>
+</section>
+
+<section id="l12" class="lesson">
+<div class="lessonhead"><div class="tag">Lesson 12 · Guided production B & C</div><h2>Create a faceless YouTube video and a short film</h2><p>These projects teach information-led storytelling and character-led visual continuity.</p></div>
+<h3>Project B — 60–90 second faceless YouTube explainer</h3>
+<div class="card"><div class="tag">Practice brief</div><h3>How solar power reaches your home</h3><p>Audience: beginners. Explain the basic journey from sunlight to usable electricity. Verify claims with reliable technical references before writing narration.</p></div>
+<div class="tablewrap"><table class="lesson-table"><tr><th>Scene</th><th>Visual</th><th>Narration direction</th></tr><tr><td>1 · Hook</td><td>Rooftop solar panels in morning light.</td><td>“What happens after sunlight hits a solar panel?”</td></tr><tr><td>2 · Capture</td><td>Illustrated close-up of photovoltaic cells.</td><td>Panels convert light into DC electricity.</td></tr><tr><td>3 · Conversion</td><td>Flow from panels to inverter.</td><td>An inverter converts DC to AC for compatible household use.</td></tr><tr><td>4 · Storage</td><td>Battery and controller diagram.</td><td>A battery stores energy in systems designed for storage.</td></tr><tr><td>5 · Use</td><td>Home lights and appliances operating.</td><td>Loads use electricity supplied by the system.</td></tr><tr><td>6 · Recap</td><td>Sunlight → panels → inverter → loads / battery.</td><td>Summarise and invite viewers to learn more.</td></tr></table></div>
+<h3>Script-writing prompt</h3><pre id="ytprompt">Write a 75-second beginner-friendly YouTube explainer titled “How Solar Power Reaches Your Home”. Audience: adults with no electrical engineering background. Explain the roles of solar panels, DC electricity, an inverter, household AC loads and optional battery storage. Use plain language and one everyday analogy. Structure: 0–5 second hook, 5–60 second explanation in short sections, 60–75 second recap and call to action. Do not imply every solar system has a battery. Add a source-check note for technical claims and suggest one visual per sentence.</pre><div class="btnrow"><button class="btn" onclick="copyText(document.getElementById('ytprompt').innerText)">Copy YouTube script prompt</button></div>
+<h3>Production workflow</h3><ol><li>Research the topic and save 2–3 reliable references.</li><li>Generate a concise script and read it aloud; remove unnatural sentences.</li><li>Split narration into six scenes.</li><li>Generate one visual per scene. Use diagrams for technical processes rather than pretending a cinematic image is a schematic.</li><li>Create narration in short paragraphs so retakes are easy.</li><li>Assemble visuals, narration, captions and music in CapCut.</li><li>Export 16:9 for standard YouTube; create a separate vertical highlight if desired.</li></ol>
+<div class="callout">AI-generated diagrams can contain incorrect wiring or labels. Verify and correct technical diagrams before publication. Never use an AI-generated schematic as a substitute for a real engineering design.</div>
+<h3>Project C — 45–60 second cinematic short film</h3>
+<div class="card"><div class="tag">Short film concept</div><h3>The Last Bus Home</h3><p>A young man misses the last bus during heavy rain. He notices an elderly street vendor struggling to protect her goods. He chooses to help, and the two find an unexpected moment of kindness.</p><span class="chip">Human story</span><span class="chip">6 shots</span><span class="chip">Consistent protagonist</span></div>
+<h3>Character lock sheet</h3><pre>CHARACTER ID: KOLA_01
+Adult Nigerian man, early 30s
+Short low haircut, neat beard, oval face
+Wardrobe: dark olive jacket, charcoal shirt, dark trousers
+Prop: small black backpack
+Visual style: grounded live-action drama
+Keep fixed: facial structure, haircut, beard, jacket and backpack
+Allow to change: expression, pose, camera angle, location and lighting</pre>
+<h3>Six-shot storyboard</h3><div class="grid">
+<div class="shot"><div class="shotnum">SHOT 01 · ESTABLISHING</div><div class="shotbody"><b>Rainy bus stop</b><p class="small">Wide shot. A bus pulls away in the distance. Kola stands beneath a shelter.</p></div></div>
+<div class="shot"><div class="shotnum">SHOT 02 · CHARACTER</div><div class="shotbody"><b>Missed opportunity</b><p class="small">Medium shot. Kola watches the bus, exhales and checks the empty road.</p></div></div>
+<div class="shot"><div class="shotnum">SHOT 03 · DISCOVERY</div><div class="shotbody"><b>Vendor in the rain</b><p class="small">Over-shoulder view. A vendor tries to cover a tray from the rain.</p></div></div>
+<div class="shot"><div class="shotnum">SHOT 04 · DECISION</div><div class="shotbody"><b>A moment of choice</b><p class="small">Close-up. Kola notices the vendor and turns toward her.</p></div></div>
+<div class="shot"><div class="shotnum">SHOT 05 · ACTION</div><div class="shotbody"><b>Helping hand</b><p class="small">Medium two-shot. Kola helps secure the vendor's goods.</p></div></div>
+<div class="shot"><div class="shotnum">SHOT 06 · RESOLUTION</div><div class="shotbody"><b>Quiet gratitude</b><p class="small">Close-up. The vendor smiles and nods. Kola smiles back.</p></div></div></div>
+<h3>Character reference image prompt</h3><pre id="charprompt">Photorealistic cinematic character reference portrait of an adult Nigerian man in his early 30s, oval face, short low haircut, neat beard, wearing a dark olive jacket over a charcoal shirt, neutral calm expression, simple softly lit neutral background, eye-level medium close-up, natural skin texture, realistic proportions. Fictional character design, not a real person.</pre><div class="btnrow"><button class="btn" onclick="copyText(document.getElementById('charprompt').innerText)">Copy character prompt</button></div>
+<h3>Shot 2 image-to-video prompt</h3><pre id="filmmotion">The man watches the bus move farther away, then lowers his gaze and exhales. The camera makes a very slow push-in. Rain continues falling in the background. Natural restrained acting, continuous single shot.</pre><div class="btnrow"><button class="btn" onclick="copyText(document.getElementById('filmmotion').innerText)">Copy shot motion prompt</button></div>
+<h3>Continuity workflow</h3><ol><li>Generate and approve Kola's reference portrait first.</li><li>Save the exact prompt and image. Do not change fixed character details.</li><li>Where supported, attach the same reference image to each new shot.</li><li>Generate each shot separately, with one clear action.</li><li>Review face, hair, clothing, backpack and body proportions.</li><li>Use cutaways of the bus, rain, shoes and hands to bridge shots if identity drifts.</li><li>Add rain, distant traffic and restrained music during editing.</li><li>Finish with a title card and credits for external assets.</li></ol>
+<div class="good"><b>Portfolio deliverable:</b> one 45–60 second short film, character sheet, storyboard, prompt set and final MP4.</div>
+<div class="btnrow"><button class="btn2" onclick="mark('l12')">Mark projects complete ✓</button><button class="btn" onclick="go('resources')">Open resource library →</button></div>
+</section>
+
+<section id="resources" class="lesson">
+<div class="lessonhead"><div class="tag">Resource library · Official references</div><h2>Tools, guides and production templates</h2><p>Use official provider guides for current interface steps, feature availability and pricing. Tool interfaces and plans change.</p></div>
+<div class="card"><h3>AI image and video tools</h3><ul>
+<li><a href="https://www.adobe.com/products/firefly.html" target="_blank" rel="noopener">Adobe Firefly</a> — image and video generation.</li>
+<li><a href="https://helpx.adobe.com/firefly/web/work-with-audio-and-video/work-with-video/generate-videos-using-images.html" target="_blank" rel="noopener">Adobe Firefly: generate videos using images</a> — official walkthrough.</li>
+<li><a href="https://runwayml.com/" target="_blank" rel="noopener">Runway</a> — AI video generation.</li>
+<li><a href="https://help.runwayml.com/hc/en-us/articles/48324313115155-Image-to-Video-Prompting-Guide" target="_blank" rel="noopener">Runway: image-to-video prompting</a> — motion prompts and camera direction.</li>
+<li><a href="https://help.runwayml.com/hc/en-us/articles/42460036199443-Text-to-Video-Prompting-Guide" target="_blank" rel="noopener">Runway: text-to-video prompting</a> — visual and motion prompt structure.</li>
+<li><a href="https://help.runwayml.com/hc/en-us/articles/40042718905875-Creating-with-Gen-4-Image-References" target="_blank" rel="noopener">Runway: image references</a> — reference workflow.</li></ul></div>
+<div class="card"><h3>Editing and publishing</h3><ul><li><a href="https://www.capcut.com/" target="_blank" rel="noopener">CapCut</a> — video editing.</li><li><a href="https://www.capcut.com/resource/how-to-use-capcut-on-pc" target="_blank" rel="noopener">CapCut desktop guide</a> — editing workflow.</li><li><a href="https://support.google.com/youtube/answer/1722171" target="_blank" rel="noopener">YouTube upload settings</a> — format and encoding guidance.</li></ul></div>
+<div class="card"><h3>Reusable production templates</h3><p><b>Shot list:</b> scene number · shot size · subject · action · location · camera movement · lighting · voiceover · duration · prompt · review notes.</p><p><b>Prompt log:</b> tool/model · date · prompt version · source image · settings · output filename · what worked · what to change.</p><p><b>Client handoff:</b> final MP4 · vertical/landscape variants · thumbnail/end card · approved script · prompt sheet · asset rights/credits note.</p></div>
+<div class="callout"><b>Commercial-use reminder:</b> Check current provider terms, plan restrictions and rights for uploaded references, generated outputs, voices, music, logos and client assets. Do not upload confidential client material without permission.</div>
+<div class="btnrow"><button class="btn" onclick="go('home')">Return to dashboard</button></div>
+</section>
+
+<div class="footer">© Rema Integrated Services · Get automated ✌️<br>Practical AI. Smarter Workflows. Better Productivity.<br><span class="small">This course is a learning resource. Third-party tools, pricing, features and availability may change. Verify current provider terms before paid or commercial use.</span></div>
+</main></div>
+<script>
+const ids=['l1','l2','l3','l4','l5','l6','l7','l8','l9','l10','l11','l12'];
+let completed=JSON.parse(localStorage.getItem('rema_creator_done')||'[]');
+function updateProgress(){document.getElementById('donecount').textContent=completed.length;document.getElementById('progressbar').style.width=(completed.length/ids.length*100)+'%';document.querySelectorAll('.navbtn[data-go]').forEach(b=>{if(ids.includes(b.dataset.go)&&completed.includes(b.dataset.go)){b.style.color='#55d69a';b.title='Completed'}})}
+function go(id){document.querySelectorAll('.lesson').forEach(x=>x.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('.navbtn').forEach(x=>x.classList.toggle('active',x.dataset.go===id));window.scrollTo({top:0,behavior:'smooth'})}
+document.querySelectorAll('.navbtn').forEach(b=>b.addEventListener('click',()=>go(b.dataset.go)));
+function mark(id){if(!completed.includes(id))completed.push(id);localStorage.setItem('rema_creator_done',JSON.stringify(completed));updateProgress();alert('Lesson marked complete. Your progress is saved in this browser.')}
+function copyText(t){if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(()=>alert('Copied to clipboard.')).catch(()=>prompt('Copy your prompt:',t))}else{prompt('Copy your prompt:',t)}}
+function buildPrompt(){let s=document.getElementById('subject').value,st=document.getElementById('setting').value,f=document.getElementById('frame').value,l=document.getElementById('light').value,sty=document.getElementById('style').value,r=document.getElementById('ratio').value;document.getElementById('builtprompt').textContent=`${s} ${st}, ${f}, ${l}, ${sty}, ${r}.`}
+['subject','setting','frame','light','style','ratio'].forEach(id=>document.getElementById(id).addEventListener('input',buildPrompt));function resetPrompt(){subject.value='A premium amber skincare bottle';setting.value='on wet black stone with tropical leaves behind it';frame.value='close-up product shot';light.value='soft teal rim light and warm gold key light';style.value='premium luxury beauty campaign, photorealistic, clean composition';ratio.value='vertical 9:16 composition';buildPrompt()}
+function buildMotion(){document.getElementById('motionlab').textContent=`${cammove.value} ${submove.value} ${atmos.value} Continuous single shot, controlled subtle motion.`}
+['cammove','submove','atmos'].forEach(id=>document.getElementById(id).addEventListener('change',buildMotion));
+function answer(btn,ok){document.querySelectorAll('.quizopt').forEach(x=>x.classList.remove('correct','wrong'));btn.classList.add(ok?'correct':'wrong');let f=document.getElementById('quizfeedback');f.style.display='block';f.textContent=ok?'Correct. In image-to-video, the still image already supplies the visual scene; direct the motion.':'Not quite. The reference image already defines much of the appearance. Focus your prompt on what moves.';f.style.background=ok?'#10382f':'#401f2a'}
+
+function diagnose(){
+ const tips={
+ scale:'Use: “Tight product close-up; the bottle fills approximately 70% of the frame, with a small margin around it.” Keep the background simple.',
+ camera:'Use: “The camera makes a slow, smooth push-in. No rotation or sudden acceleration.”',
+ identity:'Reuse the same approved character reference image where supported. Keep a fixed character sheet; do not change hair, facial hair, wardrobe or age.',
+ text:'Remove exact lettering from the image prompt. Generate a clean label area and add the brand name as editable text in the editor.',
+ motion:'Use: “The product remains rigid, upright and unchanged. Only the camera and background reflections move.”',
+ busy:'Use: “Minimal uncluttered studio background, shallow depth of field, no distracting objects, clear separation between subject and background.”'
+ };
+ const box=document.getElementById('diagnosis');box.style.display='block';box.innerHTML='<b class="gold">Suggested repair:</b><p>'+tips[document.getElementById('fault').value]+'</p><p class="small">Regenerate once with this targeted change. Compare the result before changing anything else.</p>';
+}
+
+buildPrompt();buildMotion();updateProgress();
+</script>
+</body></html>

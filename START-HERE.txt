@@ -1,0 +1,28 @@
+REMA INTEGRATED SERVICES
+AI CONTENT CREATOR BLUEPRINT — PREMIUM INTERACTIVE EDITION
+
+START HERE
+1. Extract this ZIP archive.
+2. Open index.html in Chrome, Edge, Safari or Firefox.
+3. Use the course navigation to move through 12 lessons and the resource library.
+4. Prompt builders, copy buttons, prompt diagnosis, quiz feedback and lesson completion are interactive.
+5. Progress is stored locally in the browser on the device used; it does not sync across devices.
+
+COURSE CONTENT
+- 12 guided lessons: creator workflow, prompt engineering, image generation, image-to-video, text-to-video, storyboarding, editing, publishing, portfolio projects, prompt repair, product advert production, YouTube explainer and short-film production.
+- Interactive prompt builder and motion prompt lab.
+- Prompt troubleshooting diagnostic.
+- Generated instructional interface illustrations.
+- Shot lists, sample scripts, prompts, checklists and portfolio deliverables.
+- Official third-party documentation links.
+
+IMPORTANT
+- Generated interface images are illustrative mockups, not authentic screenshots of third-party apps.
+- Third-party tools, interfaces, models, pricing, free tiers, credits and regional availability can change.
+- Some generation tools require paid credits or subscriptions.
+- This is an offline HTML learning package with external links; third-party tools require internet access.
+- Verify provider terms and asset rights before commercial use.
+- The course teaches workflows and creative production; it does not promise views, virality or income.
+
+RECOMMENDED METHOD
+Complete each practical task in the real tool, save the prompts and output files, and build the three portfolio projects. A lesson is not truly complete until the learner has attempted the task.
